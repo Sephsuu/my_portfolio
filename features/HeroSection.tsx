@@ -32,7 +32,7 @@ export function HeroSection() {
         <HeroMotion
             id="home"
             aria-labelledby="hero-title"
-            className="mx-auto grid max-w-360 scroll-mt-16 gap-10 px-5 pt-12 sm:px-10 md:min-h-[calc(100svh-4rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,600px)] md:items-center md:pt-0 lg:px-24"
+            className="mx-auto grid max-w-360 scroll-mt-20 gap-10 px-5 pt-12 sm:px-10 md:min-h-[calc(100svh-5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,600px)] md:items-center md:pt-0 lg:px-24"
         >
             <script
                 type="application/ld+json"

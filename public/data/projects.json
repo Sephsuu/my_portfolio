@@ -13,12 +13,19 @@
             "TanStack"
         ],
         "images": [
+            "kp/kp_0.png",
             "kp/kp_inventory_2.png",
             "kp/kp_finance_1.png",
-            "kp/kp_0.png"
+            "kp/kp_auth_1.png",
+            "kp/kp_auth_2.png",
+            "kp/kp_auth_3.png",
+            "kp/kp_catalog_1.png",
+            "kp/kp_catalog_2.png",
+            "kp/kp_finance_10.png",
+            "kp/kp_finance_11.png"
         ],
-        "role": "Frontend Developer",
-        "projectType": "Commissioned Project",
+        "role": "Full Stack Developer",
+        "projectType": "Commissioned ERP System",
         "isMockData": false,
         "detailPath": "projects/JEB01.json"
     },
@@ -37,9 +44,16 @@
             "Supabase"
         ],
         "images": [
+            "alumnitracer/tracer_auth_1.png",
             "alumnitracer/tracer_admin_forms_1.png",
             "alumnitracer/tracer_admin_events_1.png",
-            "alumnitracer/tracer_auth_1.png"
+            "alumnitracer/tracer_admin_colleges_1.png",
+            "alumnitracer/tracer_admin_colleges_2.png",
+            "alumnitracer/tracer_admin_events_2.png",
+            "alumnitracer/tracer_admin_events_3.png",
+            "alumnitracer/tracer_admin_forms_2.png",
+            "alumnitracer/tracer_admin_forms_3.png",
+            "alumnitracer/tracer_admin_forms_4.png"
         ],
         "role": "Full Stack Developer",
         "projectType": "On-the-Job Training Project",
@@ -62,7 +76,14 @@
         "images": [
             "papiverse/papiverse_1.png",
             "papiverse/papiverse_3.png",
-            "papiverse/papiverse_2.png"
+            "papiverse/papiverse_2.png",
+            "papiverse/papiverse_10.png",
+            "papiverse/papiverse_11.png",
+            "papiverse/papiverse_12.png",
+            "papiverse/papiverse_13.png",
+            "papiverse/papiverse_14.png",
+            "papiverse/papiverse_15.png",
+            "papiverse/papiverse_4.png"
         ],
         "role": "Full Stack Developer",
         "projectType": "Franchise Management Platform",
@@ -82,9 +103,16 @@
             "Supabase"
         ],
         "images": [
+            "cvsufc/cvsufc_1.png",
             "cvsufc/cvsufc_announcement_1.png",
             "cvsufc/cvsufc_events_1.png",
-            "cvsufc/cvsufc_1.png"
+            "cvsufc/cvsufc_allocations_1.png",
+            "cvsufc/cvsufc_announcement_2.png",
+            "cvsufc/cvsufc_campuses_1.png",
+            "cvsufc/cvsufc_campuses_2.png",
+            "cvsufc/cvsufc_contributions_1.png",
+            "cvsufc/cvsufc_events_2.png",
+            "cvsufc/cvsufc_messaging_1.png"
         ],
         "role": "Frontend Developer",
         "projectType": "Commissioned Capstone Project",
@@ -103,9 +131,16 @@
             "MySQL"
         ],
         "images": [
+            "pesoweb/pesoweb_1.png",
             "pesoweb/pesoweb_3.png",
             "pesoweb/pesoweb_10.png",
-            "pesoweb/pesoweb_1.png"
+            "pesoweb/pesoweb_2.png",
+            "pesoweb/pesoweb_4.png",
+            "pesoweb/pesoweb_5.png",
+            "pesoweb/pesoweb_6.png",
+            "pesoweb/pesoweb_7.png",
+            "pesoweb/pesoweb_8.png",
+            "pesoweb/pesoweb_9.png"
         ],
         "role": "Full Stack Developer",
         "projectType": "Government Employment Platform",
@@ -123,7 +158,16 @@
             "MySQL"
         ],
         "images": [
-            "pesomobile/pesomobile_0.png"
+            "pesomobile/pesomobile_1.jpg",
+            "pesomobile/pesomobile_0.png",
+            "pesomobile/pesomobile_10.jpg",
+            "pesomobile/pesomobile_11.jpg",
+            "pesomobile/pesomobile_12.jpg",
+            "pesomobile/pesomobile_13.jpg",
+            "pesomobile/pesomobile_14.jpg",
+            "pesomobile/pesomobile_2.jpg",
+            "pesomobile/pesomobile_3.jpg",
+            "pesomobile/pesomobile_4.jpg"
         ],
         "role": "Full Stack Developer",
         "projectType": "Mobile Application",
@@ -145,9 +189,16 @@
             "MySQL"
         ],
         "images": [
+            "digicog/digicog_auth_1.png",
             "digicog/digicog_community_1.png",
             "digicog/digicog_shop_1.png",
-            "digicog/digicog_home_1.png"
+            "digicog/digicog_home_1.png",
+            "digicog/digicog_auth_2.png",
+            "digicog/digicog_community_2.png",
+            "digicog/digicog_community_3.png",
+            "digicog/digicog_home_2.png",
+            "digicog/digicog_home_3.png",
+            "digicog/digicog_home_4.png"
         ],
         "role": "Solo Full Stack Developer",
         "projectType": "Full Stack Web Application",
@@ -186,7 +237,14 @@
         "images": [
             "elits/elits_home_1.png",
             "elits/elits_home_3.png",
-            "elits/elits_1.png"
+            "elits/elits_1.png",
+            "elits/elits_home_2.png",
+            "elits/elits_home_4.png",
+            "elits/elits_home_5.png",
+            "elits/elits_home_6.png",
+            "elits/elits_shop_1.png",
+            "elits/elits_shop_2.png",
+            "elits/elits_shop_3.png"
         ],
         "role": "Frontend Developer",
         "projectType": "WEBFEST Competition Winner",
@@ -207,7 +265,10 @@
         "images": [
             "calzada/calzada_2.png",
             "calzada/calzada_3.png",
-            "calzada/calzada_1.png"
+            "calzada/calzada_1.png",
+            "calzada/calzada_4.png",
+            "calzada/calzada_5.png",
+            "calzada/calzada_6.png"
         ],
         "role": "Full Stack Developer",
         "projectType": "Academic E-commerce Project",
@@ -222,9 +283,16 @@
             "Tkinter"
         ],
         "images": [
-            "bank/bank_0.png",
             "bank/bank1_1.png",
-            "bank/bank3_1.png"
+            "bank/bank_0.png",
+            "bank/bank3_1.png",
+            "bank/bank1_2.png",
+            "bank/bank1_3.png",
+            "bank/bank2_1.png",
+            "bank/bank2_3.png",
+            "bank/bank3_2.png",
+            "bank/bank3_3.png",
+            "bank/bank4_1.png"
         ],
         "role": "Developer",
         "projectType": "Desktop Application",

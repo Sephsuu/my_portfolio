@@ -3,8 +3,8 @@
     "title": "Krispy Papi ERP System",
     "subtitle": "A centralized back-office platform for multi-branch operations",
     "description": "Papiverse is a secure ERP and franchise-management platform built for Krispy Papi. It brings access control, inventory, product catalogs, financial reporting, settlements, and operational logs into one responsive workspace for franchisors and branch teams.",
-    "role": "Frontend Developer",
-    "projectType": "Commissioned Project",
+    "role": "Full Stack Developer",
+    "projectType": "Commissioned ERP System",
     "isMockData": true,
     "overview": {
         "challenge": "Krispy Papi needed a single workspace where different operational roles could manage branch data, monitor stock movement, review financial activity, and maintain accountability without exposing tools outside each user's responsibilities.",
@@ -13,9 +13,9 @@
     "contributors": [
         {
             "id": "frontend",
-            "tabLabel": "Frontend Dev",
+            "tabLabel": "Full Stack Dev",
             "name": "Joseph Bataller",
-            "role": "Frontend Developer",
+            "role": "Full Stack Developer",
             "image": "/images/sephsuu_black_robe.png",
             "imageAlt": "Sephsuu wearing a black graduation robe",
             "focusAreas": [

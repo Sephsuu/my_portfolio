@@ -21,12 +21,12 @@ export function SkillsMotion(props: ComponentPropsWithoutRef<"section">) {
                 stagger: 0.1,
                 duration: 1,
                 ease: "expo.out",
-                scrollTrigger: { trigger: section, start: "top 75%", once: true },
+                scrollTrigger: { trigger: section, start: "top 75%", toggleActions: "play none none none" },
             })
 
             // Each layer assembles on its own as it scrolls in: the rule draws, the label slides, then chips snap into place.
             for (const row of gsap.utils.toArray<HTMLElement>("[data-anim=row]", section)) {
-                gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", once: true } })
+                gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", toggleActions: "play none none none" } })
                     .from(row.querySelector("[data-anim=rule]"), { scaleX: 0, transformOrigin: "0 50%", duration: 0.9, ease: "power3.inOut" })
                     .from(row.querySelector("[data-anim=label]"), { x: -24, opacity: 0, duration: 0.7, ease: "expo.out" }, "<0.2")
                     .from(row.querySelectorAll("[data-anim=chip]"), {

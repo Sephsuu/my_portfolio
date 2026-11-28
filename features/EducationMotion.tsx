@@ -17,7 +17,7 @@ export function EducationMotion(props: ComponentPropsWithoutRef<"section">) {
             if (!section) return
 
             gsap.timeline({
-                scrollTrigger: { trigger: section, start: "top 70%", once: true },
+                scrollTrigger: { trigger: section, start: "top 70%", toggleActions: "play none none none" },
                 defaults: { ease: "expo.out" },
             })
                 .from("[data-anim=seal]", { scale: 0.4, opacity: 0, duration: 1.2 })
