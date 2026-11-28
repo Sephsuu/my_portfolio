@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button"
 import { SITE_URL } from "@/lib/site"
 import { HeroMotion } from "@/features/HeroMotion"
 import { layers } from "@/features/SkillsSection"
-import { FloatingPortfolioChat } from "@/features/playground/sephsuu_ai/FloatingPortfolioChat"
+// "Ask me anything" chat is hidden for now; uncomment this import and the JSX usage in the portrait to restore it.
+// import { FloatingPortfolioChat } from "@/features/playground/sephsuu_ai/FloatingPortfolioChat"
 
 const facts = [
     { value: "4 yrs", label: "Hands-on experience" },
@@ -107,7 +108,7 @@ export function HeroSection() {
                     />
                 </div>
 
-                <FloatingPortfolioChat />
+                {/* <FloatingPortfolioChat /> */}
             </div>
         </HeroMotion>
     )
