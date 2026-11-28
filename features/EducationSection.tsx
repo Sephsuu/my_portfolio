@@ -1,128 +1,121 @@
 import Image from "next/image"
-import { BriefcaseBusiness, Code2, Layers3 } from "lucide-react"
+import { Instrument_Serif } from "next/font/google"
+import Link from "next/link"
+import { ArrowUpRight, Award } from "lucide-react"
 
-import { SectionReveal } from "@/components/custom/SectionReveal"
+import { EducationMotion } from "@/features/EducationMotion"
+import { cn } from "@/lib/utils"
+
+const instrumentSerif = Instrument_Serif({
+    weight: "400",
+    style: "italic",
+    subsets: ["latin"],
+})
 
 const highlights = [
-    {
-        value: "4 years",
-        label: "Web development experience",
-        icon: Code2,
-    },
-    {
-        value: "10 months",
-        label: "Professional experience",
-        icon: BriefcaseBusiness,
-    },
-    {
-        value: "10+",
-        label: "Software projects completed",
-        icon: Layers3,
-    },
+    { value: 4, suffix: "", unit: "years", label: "Web development experience" },
+    { value: 10, suffix: "", unit: "months", label: "Professional experience" },
+    { value: 10, suffix: "+", unit: "projects", label: "Software projects completed" },
 ]
 
 export function EducationSection() {
     return (
-        <SectionReveal
+        <EducationMotion
             id="education"
-            className="relative isolate scroll-mt-20 overflow-hidden border-b bg-feather"
+            aria-labelledby="education-title"
+            className="mx-auto grid max-w-360 scroll-mt-20 gap-12 overflow-hidden px-5 pt-16 sm:px-10 md:min-h-145 md:grid-cols-[minmax(0,560px)_minmax(0,1fr)] md:items-center md:gap-18 md:pt-0 lg:px-24"
         >
-            <div
-                aria-hidden="true"
-                className="absolute inset-y-0 right-0 -z-10 w-3/4 bg-[linear-gradient(to_left,rgba(222,204,193,0.6),transparent)]"
-            />
-
-            <div className="mx-auto grid max-w-360 items-stretch lg:min-h-170 lg:grid-cols-[1.1fr_0.9fr]">
-                <div className="relative min-h-125 overflow-hidden bg-[#c9c0b6] sm:min-h-155 lg:order-2 lg:min-h-full">
-                    <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-[radial-gradient(ellipse_68%_20%_at_42%_100%,rgba(56,43,35,0.24)_0%,transparent_72%),linear-gradient(145deg,#e1dbd3_0%,#c9c0b6_58%,#aaa095_100%)]"
-                    />
-
-                    <div
-                        aria-hidden="true"
-                        className="absolute top-[7%] -right-[12%] z-10 h-[30%] w-[72%] rounded-[50%] bg-white/45 blur-[50px] lg:blur-[65px]"
-                    />
-                    <div
-                        aria-hidden="true"
-                        className="absolute top-[31%] right-[1%] z-10 h-[20%] w-[58%] -rotate-12 rounded-[50%] bg-feather/55 blur-[42px] lg:blur-[58px]"
-                    />
-                    <div
-                        aria-hidden="true"
-                        className="absolute right-[4%] bottom-[18%] z-10 h-[24%] w-[66%] rotate-6 rounded-[50%] bg-white/35 blur-[50px] lg:blur-[68px]"
-                    />
-
-                    <Image
-                        src="/images/sephsuu_pajah.png"
-                        alt="Joseph Emanuel Bataller in graduation attire"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 45vw"
-                        className="z-20 object-contain object-bottom drop-shadow-[0_20px_28px_rgba(52,40,33,0.25)]"
-                    />
-
-                    <div
-                        aria-hidden="true"
-                        className="absolute inset-y-0 left-0 z-30 w-[42%] bg-[linear-gradient(to_right,rgba(250,249,246,0.9)_0%,rgba(250,249,246,0.34)_43%,transparent_100%)] blur-sm"
-                    />
-                    <div
-                        aria-hidden="true"
-                        className="absolute bottom-[8%] left-[2%] z-30 h-[15%] w-[44%] rotate-6 rounded-[50%] bg-feather/65 blur-[38px]"
-                    />
-
-                    <div className="absolute bottom-5 left-5 z-40 rounded-2xl border border-white/40 bg-white/70 p-4 shadow-xl backdrop-blur-md sm:bottom-8 sm:left-8 sm:max-w-xs sm:p-5">
-                        <p className="text-xs font-bold tracking-[0.16em] text-roast/60 uppercase">
-                            Academic distinction
-                        </p>
-                        <p className="mt-1 text-lg font-bold text-roast">
-                            Excellence grounded in practical experience.
-                        </p>
-                    </div>
-                </div>
-
-                <div className="relative flex flex-col justify-center overflow-hidden px-5 py-16 sm:px-10 sm:py-20 lg:order-1 lg:px-14 lg:py-24 xl:px-20">
-                    <div
-                        aria-hidden="true"
-                        className="absolute top-[12%] -left-[10%] -z-10 h-40 w-[70%] rounded-full bg-[#d8cec4]/40 blur-[70px]"
-                    />
-                    <div
-                        aria-hidden="true"
-                        className="absolute right-0 bottom-[8%] -z-10 h-52 w-[60%] rounded-full bg-white/75 blur-[80px]"
-                    />
-                    <div className="mb-5 flex items-center gap-3 text-sm font-bold tracking-[0.18em] text-roast uppercase">
-                        Graduate of
-                    </div>
-
-                    <h2 className="max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-roast sm:text-5xl lg:text-[3.5rem]">
+            <div className="flex flex-col gap-9 md:order-2">
+                <div data-anim="heading" className="flex flex-col gap-4">
+                    <h2
+                        id="education-title"
+                        className="text-foreground text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.08] font-semibold tracking-tight text-balance"
+                    >
                         Bachelor of Science in Information Technology
                     </h2>
-
-                    <span className="font-bold text-2xl italic mt-4">Magna Cum Laude</span>
-                  
-
-                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-roast/70 sm:text-lg">
-                        A strong academic foundation shaped by hands-on work across
-                        frontend, backend, and database development—turning ideas
-                        into thoughtful, reliable digital products.
+                    <p className="text-muted-foreground md:sr-only">
+                        Cavite State University · 2023 – 2026
                     </p>
-
-                    <div className="mt-10 grid gap-3 sm:grid-cols-3 sm:gap-4">
-                        {highlights.map(({ value, label }) => (
-                            <div
-                                key={label}
-                                className="flex flex-col justify-center group rounded-2xl border border-roast/10 bg-white/80 p-5 shadow-[0_12px_35px_-24px_rgba(88,56,42,0.55)] transition duration-300 hover:-translate-y-1 hover:border-roast/25 hover:shadow-[0_18px_40px_-22px_rgba(88,56,42,0.5)]"
-                            >
-                                <p className="text-2xl font-bold text-roast sm:text-xl xl:text-2xl">
-                                    {value}
-                                </p>
-                                <p className="mt-1 text-sm leading-snug text-roast/65">
-                                    {label}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
+                    <p
+                        data-anim="honors"
+                        className={cn(instrumentSerif.className, "text-primary w-fit text-[2.125rem] leading-tight")}
+                    >
+                        Magna Cum Laude
+                    </p>
                 </div>
 
+                <p data-anim="copy" className="text-muted-foreground max-w-2xl text-lg leading-relaxed">
+                    A strong academic foundation shaped by hands-on work across
+                    frontend, backend, and database development — turning ideas
+                    into thoughtful, reliable digital products.
+                </p>
+
+                <dl className="border-border grid grid-cols-3 border-y">
+                    {highlights.map((item, index) => (
+                        <div
+                            key={item.label}
+                            data-anim="stat"
+                            className={cn(
+                                "flex flex-col-reverse gap-1.5 py-6",
+                                index > 0 && "border-border border-l pl-4 sm:pl-7",
+                                index < highlights.length - 1 && "pr-4 sm:pr-7",
+                            )}
+                        >
+                            <dt className="text-muted-foreground text-[0.8125rem] leading-snug">{item.label}</dt>
+                            <dd className="flex flex-wrap items-baseline gap-x-1.5">
+                                <span className="text-foreground text-3xl leading-none font-semibold tracking-tight tabular-nums sm:text-[2.75rem]">
+                                    <span data-count>{item.value}</span>
+                                    {item.suffix}
+                                </span>
+                                <span className="text-primary text-[0.9375rem] font-medium">{item.unit}</span>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
-        </SectionReveal>
+
+            {/* Percentages mirror the 560×580 "Seal Stage" frame in design/sephsuu.pen */}
+            <div className="relative mx-auto aspect-560/580 w-full max-w-140 self-end overflow-hidden md:order-1">
+                <div data-anim="ring" aria-hidden="true" className="border-primary absolute top-[20.7%] left-[8.9%] aspect-square w-[82.1%] rounded-full border" />
+                <div
+                    data-anim="seal"
+                    aria-hidden="true"
+                    className="absolute top-[24.7%] left-[13%] aspect-square w-[73.9%] rounded-full bg-[radial-gradient(circle_at_50%_35%,color-mix(in_oklab,var(--accent)_40%,white),var(--accent))]"
+                />
+                <div data-anim="ring" aria-hidden="true" className="border-primary/25 absolute top-[28.1%] left-[16.6%] aspect-square w-[66.8%] rounded-full border" />
+
+                <div data-anim="photo" className="absolute top-[-10%] left-[2.5%] aspect-2/3 w-[95%]">
+                    <Image
+                        src="/images/sephsuu_black_robe_2.png"
+                        alt="Joseph Emanuel Bataller in graduation robe with honors medal"
+                        fill
+                        sizes="(min-width: 768px) 532px, 95vw"
+                        className="object-contain"
+                    />
+                </div>
+
+                {/* Diploma-margin label; the university is also in the sr-only line above for screen readers */}
+                <div
+                    data-anim="spine"
+                    aria-hidden="true"
+                    className="absolute bottom-[19%] left-[0.7%] hidden rotate-180 items-center gap-3 text-xs [writing-mode:vertical-rl] md:flex"
+                >
+                    <span className="bg-primary h-7 w-px" />
+                    <span className="text-primary font-semibold tracking-[0.25em]">CAVITE STATE UNIVERSITY</span>
+                    <span className="text-muted-foreground tracking-[0.17em]">2023 — 2026</span>
+                </div>
+
+                <Link
+                    href="/documents"
+                    data-anim="ribbon"
+                    className="bg-primary text-primary-foreground focus-visible:ring-ring absolute top-[88%] right-[5.9%] flex -rotate-6 items-center gap-2 overflow-hidden rounded-full px-4.5 py-3 text-[0.9375rem] font-semibold whitespace-nowrap shadow-[0_10px_24px_-6px_color-mix(in_oklab,var(--primary)_45%,transparent)] transition-[scale,rotate] duration-300 outline-none hover:scale-105 hover:rotate-0 focus-visible:ring-[3px] focus-visible:ring-offset-2"
+                >
+                    <span aria-hidden="true" className="ribbon-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] -skew-x-20 bg-linear-to-r from-transparent via-white/45 to-transparent" />
+                    <Award aria-hidden="true" className="text-accent size-4.5" />
+                    Supporting documents
+                    <ArrowUpRight aria-hidden="true" className="size-4 opacity-80" />
+                </Link>
+            </div>
+        </EducationMotion>
     )
 }

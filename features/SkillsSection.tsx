@@ -1,64 +1,110 @@
-import Image from "next/image"
+import type { CSSProperties } from "react"
 
-import { SectionReveal } from "@/components/custom/SectionReveal"
+import { SkillsMotion } from "@/features/SkillsMotion"
 
-const technologies = [
-    { name: "React", src: "/images/technologies/react.png" },
-    { name: "Next.js", src: "/images/technologies/nextjs.png" },
-    { name: "Tailwind CSS", src: "/images/technologies/tailwindcss.png" },
-    { name: "Bootstrap", src: "/images/technologies/bootstrap.png" },
-    { name: "shadcn/ui", src: "/images/technologies/shadcn.png" },
-    { name: "Flutter", src: "/images/technologies/flutter.png" },
-    { name: "Node.js", src: "/images/technologies/nodejs.png" },
-    { name: "Express.js", src: "/images/technologies/expressjs.png" },
-    { name: "NestJS", src: "/images/technologies/nestjs.png" },
-    { name: "Django", src: "/images/technologies/django.png" },
-    { name: "Laravel", src: "/images/technologies/laravel.png" },
-    { name: "Python", src: "/images/technologies/python.png" },
-    { name: "PHP", src: "/images/technologies/php.png" },
-    { name: "SQL", src: "/images/technologies/sql.png" },
-    { name: "MongoDB", src: "/images/technologies/mongodb.png" },
-    { name: "Supabase", src: "/images/technologies/supabase.png" },
+// Brand hexes from Simple Icons 16.37.0; AWS, ChatGPT and Codex are not in Simple Icons.
+export const layers = [
+    {
+        name: "Languages",
+        tools: [
+            { name: "JavaScript", logo: "javascript", brand: "#F7DF1E" },
+            { name: "TypeScript", logo: "typescript", brand: "#3178C6" },
+            { name: "Dart", logo: "dart", brand: "#0175C2" },
+            { name: "Python", logo: "python", brand: "#3776AB" },
+            { name: "HTML", logo: "html", brand: "#E34F26" },
+            { name: "CSS", logo: "css", brand: "#663399" },
+        ],
+    },
+    {
+        name: "Frameworks",
+        tools: [
+            { name: "React", logo: "react", brand: "#61DAFB" },
+            { name: "Next.js", logo: "nextjs", brand: "#000000" },
+            { name: "Flutter", logo: "flutter", brand: "#02569B" },
+            { name: "Django", logo: "django", brand: "#092E20" },
+            { name: "FastAPI", logo: "fastapi", brand: "#009688" },
+        ],
+    },
+    {
+        name: "Databases",
+        tools: [
+            { name: "PostgreSQL", logo: "postgresql", brand: "#4169E1" },
+            { name: "MySQL", logo: "mysql", brand: "#4479A1" },
+            { name: "MongoDB", logo: "mongodb", brand: "#47A248" },
+        ],
+    },
+    {
+        name: "Tools & Cloud",
+        tools: [
+            { name: "Git", logo: "git", brand: "#F03C2E" },
+            { name: "Postman", logo: "postman", brand: "#FF6C37" },
+            { name: "Selenium", logo: "selenium", brand: "#43B02A" },
+            { name: "Docker", logo: "docker", brand: "#2496ED" },
+            { name: "AWS", logo: "aws", brand: "#FF9900" },
+            { name: "Digital Ocean", logo: "digitalocean", brand: "#0080FF" },
+        ],
+    },
+    {
+        name: "AI Tools",
+        tools: [
+            { name: "ChatGPT", logo: "chatgpt", brand: "#10A37F" },
+            { name: "Codex", logo: "codex", brand: "#000000" },
+            { name: "GitHub Copilot", logo: "githubcopilot", brand: "#000000" },
+        ],
+    },
 ]
 
 export function SkillsSection() {
     return (
-        <SectionReveal
+        <SkillsMotion
             id="skills"
-            className="relative isolate scroll-mt-20 overflow-hidden border-b bg-feather px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+            aria-labelledby="skills-title"
+            className="mx-auto max-w-360 scroll-mt-20 px-5 py-20 sm:px-10 md:py-24 lg:px-24"
         >
-            <div
-                aria-hidden="true"
-                className="absolute top-0 left-0 -z-10 h-96 w-2/3 bg-[radial-gradient(ellipse_at_top_left,rgba(222,204,193,0.5),transparent_68%)]"
-            />
+            <h2
+                id="skills-title"
+                data-anim="heading"
+                className="text-foreground mb-12 text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.08] font-semibold tracking-tight md:mb-14"
+            >
+                Technologies I work with.
+            </h2>
 
-            <header className="mx-auto mb-10 max-w-340 sm:mb-12">
-                <h2 className="max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-roast sm:text-5xl lg:text-[3.5rem]">
-                    Technologies I work with.
-                </h2>
-            </header>
-
-            <div className="mx-auto grid max-w-340 grid-cols-2 overflow-hidden rounded-3xl border border-roast/10 bg-roast/10 shadow-[0_20px_55px_-38px_rgba(88,56,42,0.65)] sm:grid-cols-3 lg:grid-cols-4">
-                {technologies.map((technology) => (
+            <div className="border-border border-b">
+                {layers.map((layer) => (
                     <div
-                        key={technology.name}
-                        className="group flex min-h-36 flex-col items-center justify-center border-r border-b border-roast/10 bg-white/80 p-5 text-center transition-colors duration-300 hover:bg-white sm:min-h-40"
+                        key={layer.name}
+                        data-anim="row"
+                        className="relative flex flex-col gap-5 py-7 md:flex-row md:items-center md:gap-12"
                     >
-                        <div className="relative h-14 w-full sm:h-16">
-                            <Image
-                                src={technology.src}
-                                alt=""
-                                fill
-                                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                                className="object-contain filter-[brightness(0)_saturate(100%)_invert(22%)_sepia(18%)_saturate(1500%)_hue-rotate(335deg)_brightness(90%)_contrast(90%)] transition-transform duration-300 group-hover:scale-105"
-                            />
-                        </div>
-                        <span className="mt-4 text-sm font-bold text-roast/75 sm:text-base">
-                            {technology.name}
-                        </span>
+                        <span data-anim="rule" aria-hidden="true" className="bg-border absolute inset-x-0 top-0 h-px" />
+                        <h3 id={`skills-${layer.name.replace(/\W+/g, "-").toLowerCase()}`} data-anim="label" className="text-foreground text-xl font-semibold md:w-75 md:shrink-0">
+                            {layer.name}
+                        </h3>
+
+                        {/* role="list" keeps list semantics in Safari/VoiceOver, which drops them when list-style is none. */}
+                        <ul
+                            role="list"
+                            aria-labelledby={`skills-${layer.name.replace(/\W+/g, "-").toLowerCase()}`}
+                            className="flex flex-wrap gap-2.5">
+                            {layer.tools.map((tool) => (
+                                <li
+                                    key={tool.name}
+                                    data-anim="chip"
+                                    style={{ "--brand": tool.brand, "--logo": `url(/images/technologies/${tool.logo}.svg)` } as CSSProperties}
+                                    className="group border-border bg-background text-foreground flex items-center gap-2.5 rounded-full border py-2.5 pr-4.5 pl-3.5 text-base font-medium transition-[translate,border-color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--brand)_45%,transparent)] hover:bg-[color-mix(in_oklab,var(--brand)_7%,var(--background))] hover:shadow-[0_8px_20px_-10px_color-mix(in_oklab,var(--brand)_60%,transparent)]"
+                                >
+                                    {/* Mask lets one monochrome SVG render in the theme brown at rest and its brand color on hover. */}
+                                    <span
+                                        aria-hidden="true"
+                                        className="bg-primary size-4.5 shrink-0 transition-[background-color,rotate,scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] [mask:var(--logo)_center/contain_no-repeat] group-hover:scale-125 group-hover:-rotate-8 group-hover:bg-(--brand)"
+                                    />
+                                    {tool.name}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 ))}
             </div>
-        </SectionReveal>
+        </SkillsMotion>
     )
 }

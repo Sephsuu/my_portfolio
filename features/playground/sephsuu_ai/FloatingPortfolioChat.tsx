@@ -151,7 +151,8 @@ export function FloatingPortfolioChat() {
                 <button
                     type="button"
                     aria-label="Open portfolio assistant"
-                    className="group absolute top-[14%] right-[7%] z-30 rounded-2xl transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-3 focus-visible:outline-offset-4 md:top-[22%] md:right-[3%] lg:right-[7%]"
+                    data-anim="pop"
+                    className="group absolute top-[24%] right-0 z-30 rounded-2xl transition-[scale] duration-300 hover:scale-[1.03] focus-visible:outline-3 focus-visible:outline-offset-4 md:top-[22%] md:right-[3%] lg:right-[7%]"
                 >
                     <span className="hero-chat-float flex items-center gap-2.5 rounded-full bg-feather/95 px-5 py-3 text-sm font-bold text-roast shadow-[0_12px_30px_-12px_rgba(52,32,20,0.5)] backdrop-blur-xl transition-shadow group-hover:shadow-[0_16px_34px_-10px_rgba(52,32,20,0.58)] sm:text-base">
                         <span
@@ -186,6 +187,9 @@ export function FloatingPortfolioChat() {
                             <DialogTitle className="truncate text-base text-[#252323]">
                                 Sephsuu AI
                             </DialogTitle>
+                            <DialogDescription className="sr-only">
+                                Ask questions about Joseph&apos;s background, skills, and projects.
+                            </DialogDescription>
                         </div>
                     </div>
 
