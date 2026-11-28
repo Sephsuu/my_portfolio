@@ -1,6 +1,9 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
+
+import { Moon, Sun } from "lucide-react"
+import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"
 
@@ -12,9 +15,14 @@ const routes = [
     { title: "Contacts", id: "contacts" },
 ]
 
+const subscribeNoop = () => () => {}
+
 export function Navbar() {
     const [active, setActive] = useState("home")
     const [atTop, setAtTop] = useState(true)
+    const { resolvedTheme, setTheme } = useTheme()
+    // resolvedTheme is unknown on the server; pressed state is only exposed after mount so markup matches.
+    const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false)
     const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
     const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
 
@@ -58,11 +66,11 @@ export function Navbar() {
             <nav
                 aria-label="Primary navigation"
                 className={cn(
-                    "pointer-events-auto max-w-full transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                    "pointer-events-auto flex max-w-full items-center gap-2 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                     atTop && "translate-y-5",
                 )}
             >
-                <ul className="border-border/70 bg-background/55 relative flex items-center backdrop-blur-xl backdrop-saturate-150 gap-0 overflow-x-auto rounded-full border p-1 shadow-[0_8px_24px_-12px_color-mix(in_oklab,var(--primary)_30%,transparent)] [scrollbar-width:none] sm:gap-2 sm:p-2">
+                <ul className="border-border/70 bg-background/55 relative flex min-w-0 items-center backdrop-blur-xl backdrop-saturate-150 gap-0 overflow-x-auto rounded-full border p-1 shadow-[0_8px_24px_-12px_color-mix(in_oklab,var(--primary)_30%,transparent)] [scrollbar-width:none] sm:gap-2 sm:p-2">
                     <span
                         aria-hidden="true"
                         className={cn(
@@ -87,17 +95,33 @@ export function Navbar() {
                                     )}
                                 >
                                     {route.title}
-                                    {/* <span
-                                        aria-hidden="true"
-                                        className={cn(
-                                            "bg-accent absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full transition-[scale,opacity] duration-300 sm:bottom-1.5",
-                                            isActive ? "scale-100 opacity-100 delay-300" : "scale-0 opacity-0",
-                                        )}
-                                    /> */}
                                 </a>
                             </li>
                         )
                     })}
+                    <li aria-hidden="true" className="bg-border mx-1 h-6 w-px shrink-0 sm:mx-2" />
+                    <li className="shrink-0">
+                        <div role="group" aria-label="Color theme" className="bg-muted flex items-center gap-0.5 rounded-full p-0.5">
+                            {[
+                                { value: "light", label: "Light theme", icon: Sun, active: "bg-background text-foreground shadow-sm dark:bg-transparent dark:text-muted-foreground dark:shadow-none" },
+                                { value: "dark", label: "Dark theme", icon: Moon, active: "dark:bg-background dark:text-foreground dark:shadow-sm" },
+                            ].map((option) => (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    onClick={() => setTheme(option.value)}
+                                    aria-label={option.label}
+                                    aria-pressed={mounted ? resolvedTheme === option.value : undefined}
+                                    className={cn(
+                                        "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 grid size-8 place-items-center rounded-full transition-colors duration-300 outline-none focus-visible:ring-[3px] sm:size-9",
+                                        option.active,
+                                    )}
+                                >
+                                    <option.icon aria-hidden="true" className="size-4" />
+                                </button>
+                            ))}
+                        </div>
+                    </li>
                 </ul>
             </nav>
         </header>

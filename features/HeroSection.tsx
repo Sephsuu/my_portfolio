@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, FileText, Sparkles } from "lucide-react"
+import { ArrowRight, FileText } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { SITE_URL } from "@/lib/site"
@@ -106,20 +106,6 @@ export function HeroSection() {
                         className="object-contain"
                     />
                 </div>
-
-                <Link
-                    data-anim="pop"
-                    href="/resume-aligner"
-                    className="bg-background/95 border-border focus-visible:ring-ring/50 absolute top-[78%] left-0 flex flex-col gap-1.5 rounded-xl border px-4 py-3 shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--primary)_30%,transparent)] backdrop-blur-md transition-[translate] outline-none hover:-translate-y-0.5 focus-visible:ring-[3px]"
-                >
-                    <span className="text-muted-foreground text-[0.6875rem] font-medium tracking-[0.12em] uppercase">
-                        Now building
-                    </span>
-                    <span className="text-foreground flex items-center gap-2 text-sm font-semibold">
-                        <Sparkles aria-hidden="true" className="text-primary size-4" />
-                        Resume Aligner — AI tool
-                    </span>
-                </Link>
 
                 <FloatingPortfolioChat />
             </div>

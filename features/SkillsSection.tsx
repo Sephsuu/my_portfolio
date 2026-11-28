@@ -47,6 +47,7 @@ export const layers = [
     {
         name: "AI Tools",
         tools: [
+            { name: "Claude", logo: "claude", brand: "#D97757" },
             { name: "ChatGPT", logo: "chatgpt", brand: "#10A37F" },
             { name: "Codex", logo: "codex", brand: "#000000" },
             { name: "GitHub Copilot", logo: "githubcopilot", brand: "#000000" },

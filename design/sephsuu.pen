@@ -3460,6 +3460,1507 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "W9P2g2",
+      "x": 0,
+      "y": 4208,
+      "name": "Contact — Desktop",
+      "clip": true,
+      "width": 1440,
+      "fill": "$primary",
+      "layout": "vertical",
+      "gap": 112,
+      "padding": [
+        128,
+        96,
+        40,
+        96
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "nQppR",
+          "name": "Center",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 36,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "GEacH",
+              "name": "Kicker",
+              "fill": "$accent",
+              "content": "GET IN TOUCH",
+              "fontFamily": "Geist",
+              "fontSize": 13,
+              "fontWeight": "500",
+              "letterSpacing": 2
+            },
+            {
+              "type": "frame",
+              "id": "Y9NE4",
+              "name": "Headline",
+              "gap": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "RtveG",
+                  "name": "Lead",
+                  "fill": "$primary-foreground",
+                  "content": "Let's build something",
+                  "lineHeight": 1.05,
+                  "fontFamily": "Geist",
+                  "fontSize": 60,
+                  "fontWeight": "600",
+                  "letterSpacing": -1.5
+                },
+                {
+                  "type": "text",
+                  "id": "D3LTC2",
+                  "name": "Accent",
+                  "fill": "$primary-foreground",
+                  "content": "together.",
+                  "lineHeight": 1.05,
+                  "fontFamily": "Geist",
+                  "fontSize": 60,
+                  "fontWeight": "600",
+                  "letterSpacing": -1.5
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UHLAF",
+              "name": "Email CTA",
+              "fill": "$primary-foreground",
+              "cornerRadius": 999,
+              "gap": 14,
+              "padding": [
+                10,
+                10,
+                10,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "TV1qJ",
+                  "name": "Email",
+                  "fill": "$primary",
+                  "content": "batallerjem208@gmail.com",
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "B8XQN",
+                  "name": "Copy",
+                  "fill": "$primary",
+                  "cornerRadius": 999,
+                  "gap": 6,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "CjisN",
+                      "name": "Glyph",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "copy",
+                      "library": "lucide",
+                      "fill": "$accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qfUrV",
+                      "name": "Label",
+                      "fill": "$primary-foreground",
+                      "content": "Copy",
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Ow8Oj",
+              "name": "Details",
+              "fill": "#FAF9F6B3",
+              "content": "+63 947 545 3783  ·  Trece Martires, Cavite, Philippines",
+              "fontFamily": "Geist",
+              "fontSize": 15,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "MHmL9",
+          "name": "Footer",
+          "width": "fill_container",
+          "stroke": "#FAF9F633",
+          "strokeWidth": {
+            "top": 1
+          },
+          "padding": [
+            24,
+            0,
+            0,
+            0
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "T71ef",
+              "name": "Copyright",
+              "fill": "#FAF9F699",
+              "content": "© 2026 Joseph Emanuel Bataller",
+              "fontFamily": "Geist",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "iREKJ",
+              "name": "Links",
+              "gap": 28,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yPivm",
+                  "name": "LinkedIn",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pJpMw",
+                      "name": "Label",
+                      "fill": "$primary-foreground",
+                      "content": "LinkedIn",
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "R0OEgM",
+                      "name": "Glyph",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "linkedin",
+                      "library": "lucide",
+                      "fill": "$accent"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UsdkW",
+                  "name": "GitHub",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vjr0t",
+                      "name": "Label",
+                      "fill": "$primary-foreground",
+                      "content": "GitHub",
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "HoE1L",
+                      "name": "Glyph",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "github",
+                      "library": "lucide",
+                      "fill": "$accent"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Pw0GC",
+                  "name": "Back to top",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "iRqbE",
+                      "name": "Label",
+                      "fill": "$primary-foreground",
+                      "content": "Back to top",
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "e3fAi8",
+                      "name": "Glyph",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "arrow-up",
+                      "library": "lucide",
+                      "fill": "$accent"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "lXOLb",
+      "x": 1640,
+      "y": 0,
+      "name": "Project Page — Krispy Papi ERP",
+      "clip": true,
+      "width": 1440,
+      "fill": "$background",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "VCGHI",
+          "name": "Top Bar",
+          "width": "fill_container",
+          "padding": [
+            24,
+            96
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "SfTgo",
+              "name": "Back",
+              "cornerRadius": 999,
+              "stroke": "$border",
+              "strokeWidth": 1,
+              "gap": 8,
+              "padding": [
+                10,
+                18
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "C0i4EA",
+                  "name": "Glyph",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "arrow-left",
+                  "library": "lucide",
+                  "fill": "$foreground"
+                },
+                {
+                  "type": "text",
+                  "id": "tNDKz",
+                  "name": "Label",
+                  "fill": "$foreground",
+                  "content": "All projects",
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "s0fJx",
+              "name": "Crumb",
+              "fill": "$muted-foreground",
+              "content": "Project 01 / 11",
+              "fontFamily": "Geist",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "tBwXe",
+          "name": "Hero",
+          "width": "fill_container",
+          "gap": 64,
+          "padding": [
+            40,
+            96,
+            72,
+            96
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "k72h6w",
+              "name": "Intro",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Y9LUiw",
+                  "name": "Type",
+                  "fill": "$primary",
+                  "content": "COMMISSIONED ERP SYSTEM",
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 2
+                },
+                {
+                  "type": "text",
+                  "id": "Lyu5F",
+                  "name": "Title",
+                  "fill": "$foreground",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Krispy Papi ERP System",
+                  "lineHeight": 1.05,
+                  "fontFamily": "Geist",
+                  "fontSize": 60,
+                  "fontWeight": "600",
+                  "letterSpacing": -1.5
+                },
+                {
+                  "type": "text",
+                  "id": "P73Jgr",
+                  "name": "Subtitle",
+                  "fill": "$muted-foreground",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "A centralized back-office platform for multi-branch operations.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Geist",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "u3OsfC",
+                  "name": "Stack",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W04pe",
+                      "name": "Next.js",
+                      "fill": "$muted",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wxTFL",
+                          "name": "Label",
+                          "fill": "$foreground",
+                          "content": "Next.js",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AFJTp",
+                      "name": "Tailwind CSS",
+                      "fill": "$muted",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Khjtk",
+                          "name": "Label",
+                          "fill": "$foreground",
+                          "content": "Tailwind CSS",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "noyES",
+                      "name": "shadcn/ui",
+                      "fill": "$muted",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NuPh6",
+                          "name": "Label",
+                          "fill": "$foreground",
+                          "content": "shadcn/ui",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LXXoa",
+                      "name": "Spring Boot",
+                      "fill": "$muted",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ChgXZ",
+                          "name": "Label",
+                          "fill": "$foreground",
+                          "content": "Spring Boot",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TDfg1",
+                      "name": "PostgreSQL",
+                      "fill": "$muted",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NSLYb",
+                          "name": "Label",
+                          "fill": "$foreground",
+                          "content": "PostgreSQL",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cVkEO",
+              "name": "Polaroid",
+              "rotation": -2,
+              "width": 620,
+              "fill": "#FFFDF8",
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#3E261C33",
+                "offset": {
+                  "x": 0,
+                  "y": 24
+                },
+                "blur": 48
+              },
+              "layout": "vertical",
+              "gap": 10,
+              "padding": [
+                12,
+                12,
+                16,
+                12
+              ],
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "wBn2N",
+                  "name": "Shot",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "../public/images/projects/kp/kp_0.png",
+                    "mode": "cover"
+                  },
+                  "width": "fill_container",
+                  "height": 354
+                },
+                {
+                  "type": "text",
+                  "id": "d1lkK",
+                  "name": "Caption",
+                  "fill": "#58382AB3",
+                  "content": "Krispy Papi ERP System",
+                  "fontFamily": "Instrument Serif",
+                  "fontSize": 20,
+                  "fontWeight": "normal",
+                  "fontStyle": "italic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "IGQdX",
+          "name": "Meta",
+          "width": "fill_container",
+          "padding": [
+            0,
+            96
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "H5MOM",
+              "name": "Row",
+              "width": "fill_container",
+              "stroke": "$border",
+              "strokeWidth": {
+                "top": 1,
+                "bottom": 1
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Q46n1",
+                  "name": "Role",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    24,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "AzjjG",
+                      "name": "Key",
+                      "fill": "$muted-foreground",
+                      "content": "ROLE",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "PW3Kf",
+                      "name": "Value",
+                      "fill": "$foreground",
+                      "content": "Full Stack Developer",
+                      "fontFamily": "Geist",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z1fK3",
+                  "name": "Type",
+                  "width": "fill_container",
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    24,
+                    28
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SUIbV",
+                      "name": "Key",
+                      "fill": "$muted-foreground",
+                      "content": "TYPE",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "W9ocD8",
+                      "name": "Value",
+                      "fill": "$foreground",
+                      "content": "Commissioned ERP System",
+                      "fontFamily": "Geist",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JwAGt",
+                  "name": "Team",
+                  "width": "fill_container",
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    24,
+                    28
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "iHHpM",
+                      "name": "Key",
+                      "fill": "$muted-foreground",
+                      "content": "TEAM",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "D5t9as",
+                      "name": "Value",
+                      "fill": "$foreground",
+                      "content": "2 developers",
+                      "fontFamily": "Geist",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "d9mgLB",
+                  "name": "Modules",
+                  "width": "fill_container",
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    24,
+                    28
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TSPKY",
+                      "name": "Key",
+                      "fill": "$muted-foreground",
+                      "content": "MODULES",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "p6b0n",
+                      "name": "Value",
+                      "fill": "$foreground",
+                      "content": "5 core modules",
+                      "fontFamily": "Geist",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "yf7Xe",
+          "name": "Overview",
+          "width": "fill_container",
+          "gap": 64,
+          "padding": 96,
+          "children": [
+            {
+              "type": "frame",
+              "id": "y3Ia8",
+              "name": "The challenge",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NUXOv",
+                  "name": "Heading",
+                  "fill": "$foreground",
+                  "content": "The challenge",
+                  "fontFamily": "Geist",
+                  "fontSize": 24,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "rhAZ4",
+                  "name": "Body",
+                  "fill": "$muted-foreground",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Krispy Papi needed a single workspace where different operational roles could manage branch data, monitor stock movement, review financial activity, and maintain accountability without exposing tools outside each user's responsibilities.",
+                  "lineHeight": 1.65,
+                  "fontFamily": "Geist",
+                  "fontSize": 17,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "sAfJT",
+              "name": "The solution",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "MubdE",
+                  "name": "Heading",
+                  "fill": "$foreground",
+                  "content": "The solution",
+                  "fontFamily": "Geist",
+                  "fontSize": 24,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "X5kq9",
+                  "name": "Body",
+                  "fill": "$muted-foreground",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "A responsive, role-aware administration experience that organizes complex workflows into focused modules. Reusable tables, filters, summary cards, charts and detailed transaction views make large datasets easy to scan and act on.",
+                  "lineHeight": 1.65,
+                  "fontFamily": "Geist",
+                  "fontSize": 17,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RvJys",
+              "name": "Highlights",
+              "width": 380,
+              "fill": "$muted",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 28,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Pu0ko",
+                  "name": "Heading",
+                  "fill": "$foreground",
+                  "content": "Highlights",
+                  "fontFamily": "Geist",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "b4XiC",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "HS81p",
+                      "name": "Check",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ItFbq",
+                      "name": "Text",
+                      "fill": "$foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Role-based access and authority management",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "wJNuI",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "umO6u",
+                      "name": "Check",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "o9MVru",
+                      "name": "Text",
+                      "fill": "$foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Supply and raw-material inventory monitoring",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XKQpt",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Zq0gf",
+                      "name": "Check",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "P0jgZ",
+                      "name": "Text",
+                      "fill": "$foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Expense, payment, commission and settlement reporting",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JsAOf",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Ogwu5",
+                      "name": "Check",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Vf8Gd",
+                      "name": "Text",
+                      "fill": "$foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Searchable operational audit trails",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vjSj5",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "I4Su0",
+                      "name": "Check",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jMYCP",
+                      "name": "Text",
+                      "fill": "$foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Centralized supply and raw-material catalogs",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "MpQR4",
+          "name": "Modules",
+          "width": "fill_container",
+          "fill": "$muted",
+          "layout": "vertical",
+          "gap": 40,
+          "padding": 96,
+          "children": [
+            {
+              "type": "text",
+              "id": "o33L4",
+              "name": "Heading",
+              "fill": "$foreground",
+              "content": "Modules and workflows",
+              "fontFamily": "Geist",
+              "fontSize": 40,
+              "fontWeight": "600",
+              "letterSpacing": -1
+            },
+            {
+              "type": "frame",
+              "id": "s56gk",
+              "name": "Tabs",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Bhb87",
+                  "name": "Access Control",
+                  "fill": "$background",
+                  "cornerRadius": 999,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "d3Lm9i",
+                      "name": "Label",
+                      "fill": "$foreground",
+                      "content": "Access Control",
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fCQEH",
+                  "name": "Inventory Management",
+                  "fill": "$primary",
+                  "cornerRadius": 999,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Dl80o",
+                      "name": "Label",
+                      "fill": "$primary-foreground",
+                      "content": "Inventory Management",
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "V4juXp",
+                  "name": "Finance and Reporting",
+                  "fill": "$background",
+                  "cornerRadius": 999,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LCLp3",
+                      "name": "Label",
+                      "fill": "$foreground",
+                      "content": "Finance and Reporting",
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tUJL9",
+                  "name": "Activity Logs",
+                  "fill": "$background",
+                  "cornerRadius": 999,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ixLpA",
+                      "name": "Label",
+                      "fill": "$foreground",
+                      "content": "Activity Logs",
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eqc6e",
+                  "name": "Product Catalog",
+                  "fill": "$background",
+                  "cornerRadius": 999,
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "efID6",
+                      "name": "Label",
+                      "fill": "$foreground",
+                      "content": "Product Catalog",
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "R6Fsw",
+              "name": "Active Module",
+              "width": "fill_container",
+              "gap": 56,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J15dAk",
+                  "name": "Text",
+                  "width": 400,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Z5mllK",
+                      "name": "Title",
+                      "fill": "$foreground",
+                      "content": "Inventory Management",
+                      "fontFamily": "Geist",
+                      "fontSize": 28,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "yj00K",
+                      "name": "Description",
+                      "fill": "$muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Track supplies and raw materials across every branch, with stock levels, minimum-stock warnings and inventory cost at a glance.",
+                      "lineHeight": 1.6,
+                      "fontFamily": "Geist",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UDXlo",
+                      "name": "Features",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "us2zl",
+                          "name": "Feature",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "zIY1v",
+                              "name": "Dot",
+                              "fill": "$primary",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "Fyhot",
+                              "name": "Text",
+                              "fill": "$foreground",
+                              "content": "Supply inventory tracking",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rcZ3P",
+                          "name": "Feature",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "txePE",
+                              "name": "Dot",
+                              "fill": "$primary",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "yilWP",
+                              "name": "Text",
+                              "fill": "$foreground",
+                              "content": "Raw-material inventory tracking",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cxmOk",
+                          "name": "Feature",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "W1Zqof",
+                              "name": "Dot",
+                              "fill": "$primary",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "kMZFB",
+                              "name": "Text",
+                              "fill": "$foreground",
+                              "content": "Minimum-stock indicators",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Y9NMN",
+                          "name": "Feature",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "gvRXk",
+                              "name": "Dot",
+                              "fill": "$primary",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "hkSue",
+                              "name": "Text",
+                              "fill": "$foreground",
+                              "content": "Inventory cost summaries",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XpHla",
+                  "name": "Screens",
+                  "width": "fill_container",
+                  "height": 420,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OX7Yc",
+                      "x": 220,
+                      "y": 10,
+                      "name": "Back Shot",
+                      "rotation": 3.0000000000000004,
+                      "width": 520,
+                      "height": 330,
+                      "fill": "#FFFDF8",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#3E261C2E",
+                        "offset": {
+                          "x": 0,
+                          "y": 16
+                        },
+                        "blur": 32
+                      },
+                      "padding": [
+                        10,
+                        10,
+                        34,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "oaAgo",
+                          "name": "Img",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "../public/images/projects/kp/kp_inventory_3.png",
+                            "mode": "cover"
+                          },
+                          "width": "fill_container",
+                          "height": "fill_container"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z4I5HH",
+                      "x": 0,
+                      "y": 70,
+                      "name": "Front Shot",
+                      "rotation": -2,
+                      "width": 560,
+                      "height": 350,
+                      "fill": "#FFFDF8",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#3E261C40",
+                        "offset": {
+                          "x": 0,
+                          "y": 20
+                        },
+                        "blur": 40
+                      },
+                      "padding": [
+                        10,
+                        10,
+                        34,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "i38PUI",
+                          "name": "Img",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "../public/images/projects/kp/kp_inventory_2.png",
+                            "mode": "cover"
+                          },
+                          "width": "fill_container",
+                          "height": "fill_container"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ypwEd",
+          "name": "Next Project",
+          "width": "fill_container",
+          "fill": "$primary",
+          "padding": [
+            56,
+            96
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Ks5yL",
+              "name": "Text",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wCfa1",
+                  "name": "Kicker",
+                  "fill": "$accent",
+                  "content": "NEXT PROJECT",
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 2
+                },
+                {
+                  "type": "text",
+                  "id": "v02931",
+                  "name": "Title",
+                  "fill": "$primary-foreground",
+                  "content": "CvSU Alumni Connect",
+                  "fontFamily": "Geist",
+                  "fontSize": 40,
+                  "fontWeight": "600",
+                  "letterSpacing": -1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A9CRsd",
+              "name": "Arrow",
+              "width": 72,
+              "height": 72,
+              "fill": "$primary-foreground",
+              "cornerRadius": 999,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "LsKL5",
+                  "name": "Glyph",
+                  "width": 26,
+                  "height": 26,
+                  "icon": "arrow-right",
+                  "library": "lucide",
+                  "fill": "$primary"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "variables": {

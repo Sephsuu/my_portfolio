@@ -120,7 +120,7 @@ export function ExperienceList({ projects }: { projects: ProjectSummary[] }) {
                                     <PolaroidDeck images={item.images} title={item.title} />
                                 </div>
 
-                                <span className="text-primary absolute top-5 left-5 z-10 rounded-full border border-white/40 bg-white/85 px-4 py-2 text-xs font-bold tracking-wider uppercase shadow-sm backdrop-blur-md transition-colors duration-300 group-hover:bg-white">
+                                <span className="text-primary absolute top-5 left-5 z-10 rounded-full border border-border bg-background/85 px-4 py-2 text-xs font-bold tracking-wider uppercase shadow-sm backdrop-blur-md transition-colors duration-300 group-hover:bg-background">
                                     {item.projectType}
                                 </span>
                             </div>

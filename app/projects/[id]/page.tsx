@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { Instrument_Serif } from "next/font/google";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { ContributionShowcase } from "@/components/custom/ContributionShowcase";
 import { MockDataNotice } from "@/components/custom/MockDataNotice";
-import { ModuleImageCarousel } from "@/components/custom/ModuleImageCarousel";
-import { ScrollToSectionLink } from "@/components/custom/ScrollToSectionLink";
+import { ProjectModules } from "@/components/custom/ProjectModules";
+import { ProjectMotion } from "@/features/ProjectMotion";
 import { ScrollToTopButton } from "@/components/custom/ScrollToTopButton";
 import type { ProjectDetail, ProjectSummary } from "@/types/project";
+
+const instrumentSerif = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"] });
 
 type ProjectPageProps = {
     params: Promise<{ id: string }>;
@@ -77,141 +80,151 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
     if (!project) notFound();
 
+    // Only projects with a case study are navigable; "next" wraps around to the first.
+    const caseStudies = ((await readJson<ProjectSummary[]>("projects.json")) ?? []).filter((item) => item.detailPath);
+    const position = caseStudies.findIndex((item) => item.id === project.id);
+    const next = caseStudies.length > 1 ? caseStudies[(position + 1) % caseStudies.length] : undefined;
+
+    const facts = [
+        { label: "Role", value: project.role },
+        { label: "Type", value: project.projectType },
+        { label: "Team", value: project.contributors.length > 1 ? `${project.contributors.length} developers` : "Solo project" },
+        { label: "Modules", value: `${project.modules.length} core ${project.modules.length === 1 ? "module" : "modules"}` },
+    ];
+
     return (
-        <main id="project-top" className="overflow-hidden bg-feather text-roast">
+        <ProjectMotion id="project-top" className="bg-background text-foreground overflow-hidden">
             {project.isMockData && <MockDataNotice key={project.id} />}
             <ScrollToTopButton />
 
-            <header className="border-b border-roast/10 px-4 py-5 sm:px-6 lg:px-8">
-                <div className="mx-auto flex max-w-340 items-center justify-between gap-4">
-                    <Link
-                        href="/#experiences"
-                        className="group inline-flex items-center gap-2 font-semibold transition-opacity hover:opacity-60"
-                    >
-                        <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
-                        Back to projects
-                    </Link>
-                    <ScrollToSectionLink
-                        targetId="developers"
-                        className="hidden text-sm tracking-[0.2em] uppercase text-roast/60 sm:block font-bold"
-                    >
-                        View Developers
-                    </ScrollToSectionLink>
+            <nav aria-label="Project navigation" className="mx-auto flex max-w-360 items-center justify-between gap-4 px-5 py-6 sm:px-10 lg:px-24">
+                <Link
+                    href="/#experiences"
+                    className="group border-border hover:bg-muted focus-visible:ring-ring/50 inline-flex items-center gap-2 rounded-full border px-4.5 py-2.5 text-sm font-medium outline-none focus-visible:ring-[3px]"
+                >
+                    <ArrowLeft aria-hidden="true" className="size-4 transition-[translate] group-hover:-translate-x-0.5" />
+                    All projects
+                </Link>
+                {position >= 0 && (
+                    <p className="text-muted-foreground text-[0.8125rem] tabular-nums">
+                        Case study {position + 1} of {caseStudies.length}
+                    </p>
+                )}
+            </nav>
+
+            <header className="mx-auto grid max-w-360 items-center gap-14 px-5 pt-6 pb-16 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,38.75rem)] lg:gap-16 lg:px-24 lg:pt-10 lg:pb-18">
+                <div className="flex flex-col gap-6">
+                    <p data-anim="intro" className="text-primary text-[0.8125rem] font-medium tracking-[0.15em] uppercase">{project.projectType}</p>
+                    <h1 data-anim="intro" className="text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.05] font-semibold tracking-tight text-balance">{project.title}</h1>
+                    <p data-anim="intro" className="text-muted-foreground max-w-2xl text-lg leading-relaxed sm:text-xl">{project.subtitle}</p>
+                    <ul role="list" aria-label="Technologies used" className="flex flex-wrap gap-2">
+                        {project.technologies.map((technology) => (
+                            <li key={technology} data-anim="chip" className="bg-muted rounded-full px-3 py-1.5 text-[0.8125rem] font-medium">
+                                {technology}
+                            </li>
+                        ))}
+                    </ul>
+                    {project.liveUrl && (
+                        <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-anim="intro"
+                            className="group bg-primary text-primary-foreground focus-visible:ring-ring/50 mt-2 inline-flex w-fit items-center gap-2 rounded-full px-5 py-3 text-sm font-medium outline-none focus-visible:ring-[3px]"
+                        >
+                            View live app
+                            <ArrowUpRight aria-hidden="true" className="size-4 transition-[translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                    )}
                 </div>
+
+                {project.images[0] && (
+                    <figure data-anim="photo" className="-rotate-2 bg-[#fffdf8] p-3 pb-4 shadow-[0_24px_48px_-12px_color-mix(in_oklab,var(--primary)_25%,transparent)]">
+                        <div className="bg-muted relative aspect-[600/354] overflow-hidden">
+                            <Image
+                                src={`/images/projects/${project.images[0]}`}
+                                alt={`${project.title} screenshot`}
+                                fill
+                                preload
+                                sizes="(min-width: 1024px) 620px, 100vw"
+                                className="object-cover"
+                            />
+                        </div>
+                        <figcaption aria-hidden="true" className={`${instrumentSerif.className} text-primary/70 mt-2.5 truncate text-xl`}>
+                            {project.title.split(":")[0]}
+                        </figcaption>
+                    </figure>
+                )}
             </header>
 
-            <section className="px-4 pb-14 pt-12 sm:px-6 sm:pb-18 sm:pt-16 lg:px-8 lg:pb-12 lg:pt-12">
-                <div className="mx-auto max-w-340">
-                    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
-                        <div>
-                            <p className="mb-4 text-sm font-bold tracking-[0.22em] uppercase text-roast/60">
-                                {project.projectType}
-                            </p>
-                            <h1 className="max-w-5xl text-4xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">
-                                {project.title}
-                            </h1>
-                            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-roast/70 sm:text-xl">
-                                {project.description}
-                            </p>
+            <div className="mx-auto max-w-360 px-5 sm:px-10 lg:px-24">
+                <dl data-anim="facts" className="border-border grid grid-cols-2 border-y md:grid-cols-4">
+                    {facts.map((fact, index) => (
+                        <div
+                            key={fact.label}
+                            data-anim="fact"
+                            className={`flex flex-col-reverse gap-1.5 py-6 ${index % 2 ? "border-border border-l pl-5 md:pl-7" : "pr-5 md:pr-7"} ${index === 2 ? "md:border-border md:border-l md:pl-7" : ""}`}
+                        >
+                            <dd className="text-[1.0625rem] font-semibold">{fact.value}</dd>
+                            <dt className="text-muted-foreground text-xs tracking-[0.1em] uppercase">{fact.label}</dt>
                         </div>
-                        <div className="flex h-full flex-col justify-between items-end lg:self-stretch">
-                            <div className="flex flex-wrap gap-2 lg:justify-end">
-                                {project.technologies.map((technology) => (
-                                    <span
-                                        key={technology}
-                                        className="rounded-full border border-roast/20 bg-white px-3 py-1.5 text-sm"
-                                    >
-                                        {technology}
-                                    </span>
-                                ))}
-                            </div>
-                            {project.liveUrl && (
-                                <Link
-                                    href={project.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-roast px-5 py-3 text-sm font-bold text-feather shadow-[0_8px_24px_rgba(88,56,42,0.24)] transition-all hover:-translate-y-0.5 hover:bg-roast/90 hover:shadow-[0_12px_30px_rgba(88,56,42,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-roast focus-visible:ring-offset-4 lg:mt-auto lg:self-end"
-                                >
-                                    View Live App
-                                    <ArrowUpRight
-                                        aria-hidden="true"
-                                        className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                    />
-                                </Link>
-                            )}
-                        </div>
-                    </div>
+                    ))}
+                </dl>
+            </div>
 
-                    <div className="pt-7 sm:pt-9">
-                        <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-                            <article className="border-t border-roast/15 pt-5">
-                                <h2 className="text-xl font-bold">Problem &amp; challenge</h2>
-                                <p className="mt-3 leading-relaxed text-roast/70">
-                                    {project.overview.challenge}
-                                </p>
-                            </article>
-                            <article className="border-t border-roast/15 pt-5">
-                                <h2 className="text-xl font-bold">Solution</h2>
-                                <p className="mt-3 leading-relaxed text-roast/70">
-                                    {project.overview.solution}
-                                </p>
-                            </article>
-                        </div>
-                    </div>
+            <section aria-label="Overview" data-anim="overview" className="mx-auto grid max-w-360 gap-12 px-5 py-20 sm:px-10 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_23.75rem] lg:gap-16 lg:px-24">
+                <div data-anim="story" className="flex flex-col gap-3.5">
+                    <h2 className="text-2xl font-semibold">The challenge</h2>
+                    <p className="text-muted-foreground text-[1.0625rem] leading-relaxed">{project.overview.challenge}</p>
                 </div>
+                <div data-anim="story" className="flex flex-col gap-3.5">
+                    <h2 className="text-2xl font-semibold">The solution</h2>
+                    <p className="text-muted-foreground text-[1.0625rem] leading-relaxed">{project.overview.solution}</p>
+                </div>
+                {project.highlights.length > 0 && (
+                    <div data-anim="highlights" className="bg-muted flex flex-col gap-3.5 rounded-[1.25rem] p-7">
+                        <h2 className="text-[0.9375rem] font-semibold">Highlights</h2>
+                        <ul className="flex flex-col gap-3.5">
+                            {project.highlights.map((highlight) => (
+                                <li key={highlight} className="flex gap-2.5 text-sm leading-snug">
+                                    <Check data-anim="check" aria-hidden="true" className="text-primary mt-px size-4 shrink-0" />
+                                    {highlight}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
             </section>
 
-            <section className="border-t border-roast/10 px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-12">
-                <div className="mx-auto max-w-340">
-                    <div className="max-w-3xl">
-                        <p className="text-sm font-bold tracking-[0.22em] uppercase text-roast/55">
-                            Selected work
-                        </p>
-                        <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Modules and workflows</h2>
-                        <p className="mt-5 text-lg leading-relaxed text-roast/70">
-                            A closer look at the interfaces I created for the platform&apos;s core operational areas.
-                        </p>
+            {project.modules.length > 0 && (
+                <section aria-labelledby="modules-title" data-anim="modules" className="bg-muted px-5 py-20 sm:px-10 md:py-24 lg:px-24">
+                    <div className="mx-auto flex max-w-312 flex-col gap-10">
+                        <h2 id="modules-title" data-anim="modules-title" className="text-[clamp(2rem,3.5vw,2.5rem)] font-semibold tracking-tight">
+                            Modules and workflows
+                        </h2>
+                        <div data-anim="modules-body">
+                            <ProjectModules modules={project.modules} />
+                        </div>
                     </div>
+                </section>
+            )}
 
-                    <div className="mt-14 space-y-20 sm:mt-18 lg:space-y-28">
-                        {project.modules.map((module, moduleIndex) => (
-                            <article key={module.id} id={module.id} className="scroll-mt-8">
-                                <div className="grid gap-7 border-t border-roast/15 pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.55fr)] lg:gap-16">
-                                    <div>
-                                        <div className="flex items-center sm:gap-4">
-                                            <span className="font-mono text-roast/45 text-5xl sm:text-7xl scale-x-120">
-                                                {String(moduleIndex + 1).padStart(2, "0")}
-                                            </span>
-                                            <h3 className="text-3xl font-bold mt-4 sm:text-5xl ml-4">{module.title}</h3>
-                                        </div>
-                                        <p className="mt-4 max-w-3xl leading-relaxed text-roast/70">
-                                            {module.description}
-                                        </p>
-                                    </div>
-                                    <ul className="grid content-start gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                                        {module.features.map((feature) => (
-                                            <li key={feature} className="flex items-center gap-2 text-sm font-semibold">
-                                                <ArrowUpRight className="size-4 shrink-0 text-roast/50" />
-                                                {feature}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                <ModuleImageCarousel
-                                    images={module.images}
-                                    moduleTitle={module.title}
-                                />
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <ContributionShowcase 
-            
-                contributors={project.contributors} 
-            />
-        </main>
+            {next && (
+                <Link
+                    href={`/projects/${next.id}`}
+                    data-anim="next"
+                    className="group bg-primary text-primary-foreground focus-visible:ring-ring flex items-center justify-between gap-6 px-5 py-14 outline-none focus-visible:ring-[3px] focus-visible:ring-inset sm:px-10 lg:px-24"
+                >
+                    <span data-anim="next-text" className="flex flex-col gap-2">
+                        <span className="text-accent text-[0.8125rem] font-medium tracking-[0.15em] uppercase">Next project</span>
+                        <span className="text-[clamp(1.75rem,3.5vw,2.5rem)] leading-tight font-semibold tracking-tight">{next.title.split(":")[0]}</span>
+                    </span>
+                    <span data-anim="next-arrow" aria-hidden="true" className="bg-primary-foreground text-primary grid size-16 shrink-0 place-items-center rounded-full transition-[translate] group-hover:translate-x-1 sm:size-18">
+                        <ArrowRight className="size-6.5" />
+                    </span>
+                </Link>
+            )}
+        </ProjectMotion>
     );
 }

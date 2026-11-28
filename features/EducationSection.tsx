@@ -12,9 +12,16 @@ const instrumentSerif = Instrument_Serif({
     subsets: ["latin"],
 })
 
+// Professional work started March 2025; counts whole months elapsed since then.
+function monthsSince(year: number, monthIndex: number, now = new Date()) {
+    return Math.max(0, (now.getFullYear() - year) * 12 + now.getMonth() - monthIndex)
+}
+
+const professionalMonths = monthsSince(2025, 2)
+
 const highlights = [
     { value: 4, suffix: "", unit: "years", label: "Web development experience" },
-    { value: 10, suffix: "", unit: "months", label: "Professional experience" },
+    { value: professionalMonths, suffix: "", unit: professionalMonths === 1 ? "month" : "months", label: "Professional experience" },
     { value: 10, suffix: "+", unit: "projects", label: "Software projects completed" },
 ]
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "../public/style/styles.css"
+import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { SITE_URL } from "@/lib/site";
 
@@ -39,12 +40,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-feather max-w-360 mx-auto`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground max-w-360 mx-auto`}
       >
-        <Toaster />
-        {children}
+        {/* Light by default (ignores the OS setting); a visitor's own choice is remembered. */}
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          <Toaster />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
