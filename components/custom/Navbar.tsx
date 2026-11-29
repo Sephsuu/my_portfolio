@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 
+import gsap from "gsap"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
@@ -25,6 +26,26 @@ export function Navbar() {
     const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false)
     const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
     const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+    const themeGroupRef = useRef<HTMLDivElement>(null)
+    const themeThumbRef = useRef<HTMLSpanElement>(null)
+    const themeAnimated = useRef(false)
+
+    // Slides the theme thumb and spins the new icon; the first run only places the thumb so page load stays still.
+    useLayoutEffect(() => {
+        if (!mounted || !resolvedTheme) return
+        const thumb = themeThumbRef.current
+        const icon = themeGroupRef.current?.querySelector("[aria-pressed=true] svg")
+        const instant = !themeAnimated.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        const xPercent = resolvedTheme === "dark" ? 100 : 0
+        const x = resolvedTheme === "dark" ? 2 : 0
+        themeAnimated.current = true
+        if (instant) {
+            gsap.set(thumb, { xPercent, x, autoAlpha: 1 })
+            return
+        }
+        gsap.to(thumb, { xPercent, x, duration: 0.5, ease: "back.out(1.6)" })
+        if (icon) gsap.fromTo(icon, { rotate: -120, scale: 0.5 }, { rotate: 0, scale: 1, duration: 0.5, ease: "back.out(2)" })
+    }, [mounted, resolvedTheme])
 
     // Moves the brown highlight under the active link; re-measured on resize since link widths change at breakpoints.
     useLayoutEffect(() => {
@@ -101,10 +122,15 @@ export function Navbar() {
                     })}
                     <li aria-hidden="true" className="bg-border mx-1 h-6 w-px shrink-0 sm:mx-2" />
                     <li className="shrink-0">
-                        <div role="group" aria-label="Color theme" className="bg-muted flex items-center gap-0.5 rounded-full p-0.5">
+                        <div ref={themeGroupRef} role="group" aria-label="Color theme" className="bg-muted relative flex items-center gap-0.5 rounded-full p-0.5">
+                            <span
+                                ref={themeThumbRef}
+                                aria-hidden="true"
+                                className="bg-background invisible absolute top-0.5 left-0.5 size-8 rounded-full opacity-0 shadow-sm sm:size-9"
+                            />
                             {[
-                                { value: "light", label: "Light theme", icon: Sun, active: "bg-background text-foreground shadow-sm dark:bg-transparent dark:text-muted-foreground dark:shadow-none" },
-                                { value: "dark", label: "Dark theme", icon: Moon, active: "dark:bg-background dark:text-foreground dark:shadow-sm" },
+                                { value: "light", label: "Light theme", icon: Sun },
+                                { value: "dark", label: "Dark theme", icon: Moon },
                             ].map((option) => (
                                 <button
                                     key={option.value}
@@ -113,8 +139,7 @@ export function Navbar() {
                                     aria-label={option.label}
                                     aria-pressed={mounted ? resolvedTheme === option.value : undefined}
                                     className={cn(
-                                        "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 grid size-8 place-items-center rounded-full transition-colors duration-300 outline-none focus-visible:ring-[3px] sm:size-9",
-                                        option.active,
+                                        "text-muted-foreground hover:text-foreground aria-pressed:text-foreground focus-visible:ring-ring/50 relative grid size-8 place-items-center rounded-full transition-colors duration-300 outline-none focus-visible:ring-[3px] sm:size-9",
                                     )}
                                 >
                                     <option.icon aria-hidden="true" className="size-4" />
