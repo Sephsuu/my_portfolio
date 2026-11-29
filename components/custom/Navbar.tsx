@@ -3,9 +3,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import gsap from "gsap"
-import { Moon, Sun } from "lucide-react"
+import { Menu, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 
 const routes = [
@@ -73,7 +74,7 @@ export function Navbar() {
     useLayoutEffect(() => {
         const measure = () => {
             const link = linkRefs.current[active]
-            setIndicator(link ? { left: link.offsetLeft, width: link.offsetWidth } : null)
+            setIndicator(link?.offsetWidth ? { left: link.offsetLeft, width: link.offsetWidth } : null)
         }
         measure()
         window.addEventListener("resize", measure)
@@ -125,7 +126,7 @@ export function Navbar() {
                     {routes.map((route) => {
                         const isActive = route.id === active
                         return (
-                            <li key={route.id}>
+                            <li key={route.id} className="hidden md:block">
                                 <a
                                     ref={(element) => {
                                         linkRefs.current[route.id] = element
@@ -142,7 +143,7 @@ export function Navbar() {
                             </li>
                         )
                     })}
-                    <li aria-hidden="true" className="bg-border mx-1 h-6 w-px shrink-0 sm:mx-2" />
+                    <li aria-hidden="true" className="bg-border mx-2 hidden h-6 w-px shrink-0 md:block" />
                     <li className="shrink-0">
                         <div ref={themeGroupRef} role="group" aria-label="Color theme" className="bg-muted relative flex items-center gap-0.5 rounded-full p-0.5">
                             <span
@@ -168,6 +169,38 @@ export function Navbar() {
                                 </button>
                             ))}
                         </div>
+                    </li>
+                    {/* Below md the links move into a sheet so the pill never overflows. */}
+                    <li className="shrink-0 md:hidden">
+                        <Sheet>
+                            <SheetTrigger
+                                aria-label="Open navigation menu"
+                                className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 ml-1 grid size-9 place-items-center rounded-full transition-colors outline-none focus-visible:ring-[3px]"
+                            >
+                                <Menu aria-hidden="true" className="size-5" />
+                            </SheetTrigger>
+                            <SheetContent side="top" className="rounded-b-3xl px-4 pt-6 pb-4">
+                                <SheetTitle className="sr-only">Menu</SheetTitle>
+                                <ul className="flex flex-col gap-1">
+                                    {routes.map((route) => (
+                                        <li key={route.id}>
+                                            <SheetClose asChild>
+                                                <a
+                                                    href={`#${route.id}`}
+                                                    aria-current={route.id === active ? "location" : undefined}
+                                                    className={cn(
+                                                        "focus-visible:ring-ring/50 block rounded-full px-3 py-3 text-base font-medium transition-colors outline-none focus-visible:ring-[3px]",
+                                                        route.id === active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                                                    )}
+                                                >
+                                                    {route.title}
+                                                </a>
+                                            </SheetClose>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </SheetContent>
+                        </Sheet>
                     </li>
                 </ul>
             </nav>
