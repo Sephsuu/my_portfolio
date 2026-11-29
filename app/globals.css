@@ -257,3 +257,22 @@ html {
     @apply bg-background text-foreground;
   }
 }
+
+/* Theme switch: the new theme grows as a circle from the toggle; GSAP drives --theme-reveal (see Navbar). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  clip-path: circle(var(--theme-reveal, 0px) at var(--theme-x, 50%) var(--theme-y, 50%));
+}
+/* A no-op animation keeps the view transition alive while GSAP tweens the clip. */
+::view-transition-old(root) {
+  animation: theme-hold var(--theme-duration, 0.7s) linear;
+}
+@keyframes theme-hold {
+  to {
+    opacity: 1;
+  }
+}

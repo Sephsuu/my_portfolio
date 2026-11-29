@@ -30,6 +30,28 @@ export function Navbar() {
     const themeThumbRef = useRef<HTMLSpanElement>(null)
     const themeAnimated = useRef(false)
 
+    // Reveals the new theme as a circle growing from the clicked toggle; falls back to an instant switch.
+    const switchTheme = (value: string, origin: HTMLElement) => {
+        if (value === resolvedTheme) return
+        const root = document.documentElement
+        if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setTheme(value)
+            return
+        }
+        const { left, top, width, height } = origin.getBoundingClientRect()
+        const x = left + width / 2
+        const y = top + height / 2
+        const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+        const duration = 0.7
+        gsap.set(root, { "--theme-x": `${x}px`, "--theme-y": `${y}px`, "--theme-reveal": "0px", "--theme-duration": `${duration}s` })
+        const transition = document.startViewTransition(() => {
+            // Apply the class synchronously so the "new" snapshot already has the next theme.
+            root.classList.toggle("dark", value === "dark")
+            setTheme(value)
+        })
+        transition.ready.then(() => gsap.to(root, { "--theme-reveal": `${radius}px`, duration, ease: "power2.inOut" }))
+    }
+
     // Slides the theme thumb and spins the new icon; the first run only places the thumb so page load stays still.
     useLayoutEffect(() => {
         if (!mounted || !resolvedTheme) return
@@ -135,7 +157,7 @@ export function Navbar() {
                                 <button
                                     key={option.value}
                                     type="button"
-                                    onClick={() => setTheme(option.value)}
+                                    onClick={(event) => switchTheme(option.value, event.currentTarget)}
                                     aria-label={option.label}
                                     aria-pressed={mounted ? resolvedTheme === option.value : undefined}
                                     className={cn(
