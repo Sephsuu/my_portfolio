@@ -12,7 +12,7 @@ import { layers } from "@/features/SkillsSection"
 const facts = [
     { value: "4 yrs", label: "Hands-on experience" },
     { value: "Full-stack", label: "Next.js · TypeScript · APIs" },
-    { value: "Philippines", label: "Remote-friendly" },
+    { value: "Philippines", label: "Remote-friendly", flag: "/images/flags/ph.svg" },
 ]
 
 const personJsonLd = {
@@ -79,7 +79,12 @@ export function HeroSection() {
                     {facts.map((fact) => (
                         <div key={fact.label} className="flex flex-col-reverse gap-1">
                             <dt className="text-muted-foreground text-[0.8125rem]">{fact.label}</dt>
-                            <dd className="text-foreground text-xl font-semibold">{fact.value}</dd>
+                            <dd className="text-foreground flex items-center gap-2 text-xl font-semibold">
+                                {fact.flag && (
+                                    <Image src={fact.flag} alt="" width={22} height={22} className="ring-border size-5.5 shrink-0 rounded-full ring-1" />
+                                )}
+                                {fact.value}
+                            </dd>
                         </div>
                     ))}
                 </dl>
