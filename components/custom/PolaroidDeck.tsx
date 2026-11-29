@@ -24,9 +24,10 @@ const ACTIVE = [0, -24, -1]
 type PolaroidDeckProps = {
     images: string[]
     title: string
+    portrait?: boolean
 }
 
-export function PolaroidDeck({ images, title }: PolaroidDeckProps) {
+export function PolaroidDeck({ images, title, portrait = false }: PolaroidDeckProps) {
     const [order, setOrder] = useState(() => images.map((_, i) => i))
     const cardRefs = useRef<(HTMLDivElement | null)[]>([])
     const busy = useRef(false)
@@ -94,8 +95,9 @@ export function PolaroidDeck({ images, title }: PolaroidDeckProps) {
     }, [top])
 
     return (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-24">
-            <div data-anim="pile" className="relative aspect-[24/19] w-[72%] max-w-105 sm:w-[64%]">
+        <div className={cn("flex h-full w-full flex-col items-center justify-center", portrait ? "gap-12" : "gap-24")}>
+            {/* Portrait frames match phone screenshots (~9:19.5) and are sized by height so they fit the stage. */}
+            <div data-anim="pile" className={cn("relative", portrait ? "aspect-[9/20] h-[70%]" : "aspect-[24/19] w-[72%] max-w-105 sm:w-[64%]")}>
                 {order.map((imageIndex, depth) => {
                     const [x, y, rotate] = depth === 0 ? ACTIVE : SCATTER[imageIndex % SCATTER.length]
                     return (
@@ -127,7 +129,7 @@ export function PolaroidDeck({ images, title }: PolaroidDeckProps) {
                                         fill
                                         draggable={false}
                                         sizes="(max-width: 1024px) 70vw, 420px"
-                                        className="pointer-events-none object-cover select-none"
+                                        className={cn("pointer-events-none select-none", portrait ? "object-contain" : "object-cover")}
                                     />
                                 </div>
                                 <span

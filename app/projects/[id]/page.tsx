@@ -11,6 +11,7 @@ import { ProjectModules } from "@/components/custom/ProjectModules";
 import { ProjectMotion } from "@/features/ProjectMotion";
 import { ScrollToTopButton } from "@/components/custom/ScrollToTopButton";
 import type { ProjectDetail, ProjectSummary } from "@/types/project";
+import { cn } from "@/lib/utils";
 
 const instrumentSerif = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"] });
 
@@ -141,7 +142,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                 {project.images[0] && (
                     <figure data-anim="photo" className="-rotate-2 bg-[#fffdf8] p-3 pb-4 shadow-[0_24px_48px_-12px_color-mix(in_oklab,var(--primary)_25%,transparent)]">
-                        <div className="bg-muted relative aspect-[600/354] overflow-hidden">
+                        <div className={cn("bg-muted relative overflow-hidden", project.projectType === "Mobile Application" ? "mx-auto aspect-[9/20] w-1/2 max-w-64" : "aspect-[600/354]")}>
                             <Image
                                 src={`/images/projects/${project.images[0]}`}
                                 alt={`${project.title} screenshot`}
@@ -204,7 +205,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             Modules and workflows
                         </h2>
                         <div data-anim="modules-body">
-                            <ProjectModules modules={project.modules} />
+                            <ProjectModules modules={project.modules} portrait={project.projectType === "Mobile Application"} />
                         </div>
                     </div>
                 </section>

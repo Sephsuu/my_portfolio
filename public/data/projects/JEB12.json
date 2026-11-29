@@ -1,0 +1,174 @@
+{
+    "id": "JEB12",
+    "title": "MedicOwl: Offline-First Personal Health Companion",
+    "description": "MedicOwl is a Flutter mobile app, backed by FastAPI and PostgreSQL, that helps patients follow medication plans, record vital signs, and keep allergies and existing conditions in one place. It works offline and syncs changes once the phone is back online.",
+    "technologies": [
+        "Flutter",
+        "Dart",
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "GraphQL",
+        "SQLite",
+        "Docker",
+        "GitHub Actions"
+    ],
+    "images": [
+        "medicowl/medicowl_3.jpg",
+        "medicowl/medicowl_1.jpg",
+        "medicowl/medicowl_2.jpg",
+        "medicowl/medicowl_6.jpg",
+        "medicowl/medicowl_5.jpg",
+        "medicowl/medicowl_11.jpg",
+        "medicowl/medicowl_12.jpg",
+        "medicowl/medicowl_13.jpg",
+        "medicowl/medicowl_16.jpg",
+        "medicowl/medicowl_18.jpg"
+    ],
+    "role": "Solo Full Stack Developer",
+    "projectType": "Mobile Application",
+    "isMockData": false,
+    "subtitle": "Medication reminders, vital tracking, and health records that keep working without a signal",
+    "overview": {
+        "challenge": "Patients managing maintenance medicines and chronic conditions need reminders they can trust and a quick way to log readings, often on unreliable mobile data. The app had to stay usable offline, never lose a recorded dose or reading, and stay friendly enough for older users to open every day.",
+        "solution": "I built a Flutter app that answers every request from an on-device SQLite database and queues writes in an outbox, which a sync engine pushes in order and reconciles with server IDs when the connection returns. A FastAPI and PostgreSQL backend provides REST and GraphQL endpoints, JWT authentication with refresh tokens, and idempotency keys so retried syncs never duplicate data. A warm, illustrated design led by Sefi the owl keeps daily check-ins approachable."
+    },
+    "contributors": [
+        {
+            "id": "full-stack",
+            "tabLabel": "Solo Full Stack Dev",
+            "name": "Joseph Bataller",
+            "role": "Solo Full Stack Developer",
+            "image": "/images/sephsuu_black_robe.png",
+            "imageAlt": "Joseph Bataller wearing a black graduation robe",
+            "focusAreas": [
+                "Mobile experience",
+                "Backend and sync"
+            ],
+            "contributions": [
+                "Designed the MedicOwl visual identity and illustrated, owl-guided interface, including onboarding, dashboard, and learning screens.",
+                "Built the Flutter app across authentication, dashboard, medications, vitals, allergies, conditions, learning guides, and account settings.",
+                "Implemented an offline-first data layer with an on-device SQLite database, a write outbox, and a sync engine that maps local IDs to server IDs.",
+                "Scheduled medication alarms and local notifications with user-selectable alarm sounds.",
+                "Developed the FastAPI backend with SQLAlchemy models for users, medications, dose plans and tracking, vital types and readings, allergies, and conditions.",
+                "Added JWT access and refresh tokens, idempotency keys for safe retries, and a GraphQL API alongside REST endpoints.",
+                "Wrote widget and unit tests and set up GitHub Actions pipelines that test both apps, publish the API container image, and build a release APK."
+            ]
+        }
+    ],
+    "highlights": [
+        "Offline-first sync with an on-device outbox",
+        "Medication plans with scheduled alarms",
+        "Vital tracking for blood pressure, heart rate, SpO₂, and more",
+        "Allergy and existing-condition records",
+        "Illustrated vital-sign lessons",
+        "Automated testing and release pipelines"
+    ],
+    "modules": [
+        {
+            "id": "onboarding",
+            "title": "Onboarding and Dashboard",
+            "description": "A welcoming entry point and a daily dashboard that shows today's doses, the next reminder, recent readings, and quick actions.",
+            "features": [
+                "Illustrated welcome and login screens",
+                "Patient, nurse, and doctor sign-up paths",
+                "Today's dose progress and next reminder",
+                "Recent vital readings at a glance",
+                "Quick actions for every health record"
+            ],
+            "images": [
+                "medicowl/medicowl_1.jpg",
+                "medicowl/medicowl_2.jpg",
+                "medicowl/medicowl_4.jpg",
+                "medicowl/medicowl_19.jpg",
+                "medicowl/medicowl_3.jpg"
+            ]
+        },
+        {
+            "id": "medications",
+            "title": "Medication Plans and Intake",
+            "description": "Patients build dose plans for their medicines and log each intake from a day-by-day schedule, with alarms when a dose is due.",
+            "features": [
+                "Dose plans with amounts, units, and times",
+                "Day-by-day intake schedule",
+                "Upcoming, taken, and missed dose states",
+                "Scheduled alarms and notifications",
+                "Selectable alarm sounds"
+            ],
+            "images": [
+                "medicowl/medicowl_5.jpg",
+                "medicowl/medicowl_6.jpg",
+                "medicowl/medicowl_7.jpg",
+                "medicowl/medicowl_8.jpg",
+                "medicowl/medicowl_9.jpg",
+                "medicowl/medicowl_20.jpg"
+            ]
+        },
+        {
+            "id": "vitals",
+            "title": "Vitals Tracking and Learning",
+            "description": "Users choose the vitals they want to monitor, record readings, and learn how to take each measurement correctly.",
+            "features": [
+                "Recommended vitals to track",
+                "Blood pressure and single-value readings",
+                "Searchable vital catalog",
+                "Step-by-step guides for each vital",
+                "Reading history per vital"
+            ],
+            "images": [
+                "medicowl/medicowl_10.jpg",
+                "medicowl/medicowl_11.jpg",
+                "medicowl/medicowl_12.jpg",
+                "medicowl/medicowl_21.jpg",
+                "medicowl/medicowl_22.jpg",
+                "medicowl/medicowl_13.jpg",
+                "medicowl/medicowl_23.jpg",
+                "medicowl/medicowl_24.jpg",
+                "medicowl/medicowl_14.jpg",
+                "medicowl/medicowl_15.jpg"
+            ]
+        },
+        {
+            "id": "records",
+            "title": "Allergies and Conditions",
+            "description": "A health profile of allergies and existing conditions, with severity, reactions, and treatment notes ready to show a care provider.",
+            "features": [
+                "Severity-coded allergy cards",
+                "Allergy details with reactions and notes",
+                "Existing conditions with flare-up guidance",
+                "Treatment, doctor, and diagnosis details",
+                "Editable records that sync offline"
+            ],
+            "images": [
+                "medicowl/medicowl_16.jpg",
+                "medicowl/medicowl_25.jpg",
+                "medicowl/medicowl_26.jpg",
+                "medicowl/medicowl_17.jpg",
+                "medicowl/medicowl_27.jpg",
+                "medicowl/medicowl_28.jpg",
+                "medicowl/medicowl_29.jpg",
+                "medicowl/medicowl_18.jpg",
+                "medicowl/medicowl_30.jpg"
+            ]
+        },
+        {
+            "id": "account",
+            "title": "Account and Preferences",
+            "description": "A personal space where users manage their profile, avatar, password, and app preferences.",
+            "features": [
+                "Profile overview and editing",
+                "Illustrated avatar picker",
+                "Password change with validation",
+                "App and reminder preferences",
+                "Secure sign-out"
+            ],
+            "images": [
+                "medicowl/medicowl_31.jpg",
+                "medicowl/medicowl_32.jpg",
+                "medicowl/medicowl_33.jpg",
+                "medicowl/medicowl_34.jpg",
+                "medicowl/medicowl_35.jpg"
+            ]
+        }
+    ]
+}

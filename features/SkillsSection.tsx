@@ -31,6 +31,7 @@ export const layers = [
             { name: "PostgreSQL", logo: "postgresql", brand: "#4169E1" },
             { name: "MySQL", logo: "mysql", brand: "#4479A1" },
             { name: "MongoDB", logo: "mongodb", brand: "#47A248" },
+            { name: "Supabase", logo: "supabase", brand: "#3FCF8E" },
         ],
     },
     {
@@ -51,6 +52,7 @@ export const layers = [
             { name: "ChatGPT", logo: "chatgpt", brand: "#10A37F" },
             { name: "Codex", logo: "codex", brand: "#000000" },
             { name: "GitHub Copilot", logo: "githubcopilot", brand: "#000000" },
+            { name: "pen.dev", logo: "pendev", brand: "#000000" },
         ],
     },
 ]

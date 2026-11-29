@@ -7,7 +7,7 @@ import { PolaroidDeck } from "@/components/custom/PolaroidDeck"
 import { AppTabSwitcher } from "@/components/shared/AppTabSwitcher"
 import type { ProjectModule } from "@/types/project"
 
-export function ProjectModules({ modules }: { modules: ProjectModule[] }) {
+export function ProjectModules({ modules, portrait = false }: { modules: ProjectModule[]; portrait?: boolean }) {
     const [selected, setSelected] = useState(modules[0]?.id ?? "")
     const active = modules.find((module) => module.id === selected) ?? modules[0]
     const panelRef = useRef<HTMLDivElement>(null)
@@ -64,7 +64,7 @@ export function ProjectModules({ modules }: { modules: ProjectModule[] }) {
 
                 <div className="h-105">
                     {/* key remounts the deck so each module starts on its own first screenshot */}
-                    <PolaroidDeck key={active.id} images={active.images} title={active.title} />
+                    <PolaroidDeck key={active.id} images={active.images} title={active.title} portrait={portrait} />
                 </div>
             </div>
         </div>

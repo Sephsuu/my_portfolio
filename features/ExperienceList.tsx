@@ -117,7 +117,7 @@ export function ExperienceList({ projects }: { projects: ProjectSummary[] }) {
                                     className="absolute -inset-[6%] rounded-full bg-[radial-gradient(closest-side,var(--accent)_0%,color-mix(in_oklab,var(--accent)_60%,transparent)_55%,transparent_100%)]"
                                 />
                                 <div data-anim="stack" className="absolute inset-0 [transform-style:preserve-3d]">
-                                    <PolaroidDeck images={item.images} title={item.title} />
+                                    <PolaroidDeck images={item.images} title={item.title} portrait={item.projectType === "Mobile Application"} />
                                 </div>
 
                                 <span className="text-primary absolute top-5 left-5 z-10 rounded-full border border-border bg-background/85 px-4 py-2 text-xs font-bold tracking-wider uppercase shadow-sm backdrop-blur-md transition-colors duration-300 group-hover:bg-background">

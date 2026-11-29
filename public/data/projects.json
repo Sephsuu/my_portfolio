@@ -1,5 +1,37 @@
 [
     {
+        "id": "JEB12",
+        "title": "MedicOwl: Offline-First Personal Health Companion",
+        "description": "MedicOwl is a Flutter mobile app, backed by FastAPI and PostgreSQL, that helps patients follow medication plans, record vital signs, and keep allergies and existing conditions in one place. It works offline and syncs changes once the phone is back online.",
+        "technologies": [
+            "Flutter",
+            "Dart",
+            "FastAPI",
+            "Python",
+            "PostgreSQL",
+            "GraphQL",
+            "SQLite",
+            "Docker",
+            "GitHub Actions"
+        ],
+        "images": [
+            "medicowl/medicowl_3.jpg",
+            "medicowl/medicowl_1.jpg",
+            "medicowl/medicowl_2.jpg",
+            "medicowl/medicowl_6.jpg",
+            "medicowl/medicowl_5.jpg",
+            "medicowl/medicowl_11.jpg",
+            "medicowl/medicowl_12.jpg",
+            "medicowl/medicowl_13.jpg",
+            "medicowl/medicowl_16.jpg",
+            "medicowl/medicowl_18.jpg"
+        ],
+        "role": "Solo Full Stack Developer",
+        "projectType": "Mobile Application",
+        "isMockData": false,
+        "detailPath": "projects/JEB12.json"
+    },
+    {
         "id": "JEB01",
         "title": "Krispy Papi ERP System",
         "description": "Papiverse is a secure back-office management platform for Krispy Papi. It centralizes branch operations, inventory and supply orders, raw-material tracking, expenses, payments, commissions, settlements, and sales reporting. With role-based access, transaction logs, approval workflows, and real-time updates.",
