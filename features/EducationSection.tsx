@@ -115,7 +115,7 @@ export function EducationSection() {
                 <Link
                     href="/documents"
                     data-anim="ribbon"
-                    className="bg-primary text-primary-foreground focus-visible:ring-ring absolute top-[88%] right-[5.9%] flex -rotate-6 items-center gap-2 overflow-hidden rounded-full px-4.5 py-3 text-[0.9375rem] font-semibold whitespace-nowrap shadow-[0_10px_24px_-6px_color-mix(in_oklab,var(--primary)_45%,transparent)] transition-[scale,rotate] duration-300 outline-none hover:scale-105 hover:rotate-0 focus-visible:ring-[3px] focus-visible:ring-offset-2"
+                    className="bg-primary text-primary-foreground focus-visible:ring-ring absolute right-[5.9%] bottom-[max(4%,1.25rem)] flex -rotate-6 items-center gap-2 overflow-hidden rounded-full px-4.5 py-3 text-[0.9375rem] font-semibold whitespace-nowrap shadow-[0_10px_24px_-6px_color-mix(in_oklab,var(--primary)_45%,transparent)] transition-[scale,rotate] duration-300 outline-none hover:scale-105 hover:rotate-0 focus-visible:ring-[3px] focus-visible:ring-offset-2"
                 >
                     <span aria-hidden="true" className="ribbon-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] -skew-x-20 bg-linear-to-r from-transparent via-white/45 to-transparent" />
                     <Award aria-hidden="true" className="text-accent size-4.5" />
