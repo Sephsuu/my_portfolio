@@ -53,7 +53,28 @@ export function HeroSection() {
                         Building scalable apps with user-first design.
                     </h1>
                     <p data-anim="text" className="text-muted-foreground max-w-xl text-lg leading-relaxed">
-                        I&apos;m Joseph Emanuel Bataller, an IT student with nearly
+                        I&apos;m <strong className="text-foreground relative inline-block font-semibold">
+                            Joseph Emanuel Bataller
+                            {/* Hand-drawn pencil underline: wobbly main stroke plus a fainter second pass. */}
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 300 14"
+                                preserveAspectRatio="none"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeLinecap="round"
+                                className="text-primary pointer-events-none absolute -bottom-0.5 left-0 h-3 w-full overflow-visible"
+                            >
+                                <filter id="pencil-grain">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" />
+                                    <feDisplacementMap in="SourceGraphic" scale="2.5" />
+                                </filter>
+                                <g filter="url(#pencil-grain)">
+                                    <path data-anim="pencil" pathLength={1} strokeDasharray={1} strokeWidth={2.4} d="M2 8 C 60 7.4, 120 8.6, 170 8 S 260 7.4, 298 7.2" />
+                                    <path data-anim="pencil" pathLength={1} strokeDasharray={1} strokeWidth={1.3} opacity={0.55} d="M14 10 C 80 9.6, 150 10.4, 210 10 S 270 9.7, 286 10" />
+                                </g>
+                            </svg>
+                        </strong>, an IT student with nearly
                         4 years of hands-on experience shipping full-stack web
                         applications — from database design to polished, accessible
                         interfaces.

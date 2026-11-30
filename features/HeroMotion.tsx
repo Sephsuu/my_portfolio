@@ -19,6 +19,7 @@ export function HeroMotion(props: ComponentPropsWithoutRef<"section">) {
                 .fromTo("[data-anim=outline]", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "power3.inOut" }, 0.25)
                 // The photo is only moved, never hidden, so it still counts for LCP.
                 .fromTo("[data-anim=photo]", { yPercent: 6, scale: 1.04, transformOrigin: "50% 100%" }, { yPercent: 0, scale: 1, duration: 1.4 }, 0.1)
+                .fromTo("[data-anim=pencil]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut", stagger: 0.35 }, 0.8)
                 .fromTo("[data-anim=pop]", { scale: 0.85, y: 12, opacity: 0 }, { scale: 1, y: 0, opacity: 1, stagger: 0.15, ease: "back.out(2)", duration: 0.7 }, 0.9)
         })
 
@@ -57,7 +58,7 @@ export function HeroMotion(props: ComponentPropsWithoutRef<"section">) {
         <>
             {/* Without JS the CSS start state would never be animated away, so drop it. */}
             <noscript>
-                <style>{".hero-motion [data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; }"}</style>
+                <style>{".hero-motion [data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; stroke-dashoffset: 0 !important; }"}</style>
             </noscript>
             <section ref={ref} {...props} className={`hero-motion ${props.className ?? ""}`} />
         </>
